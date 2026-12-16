@@ -31,7 +31,7 @@ const val PLUGIN_ID = "io.github.tabilzad.inspektor"
 internal const val PARTIAL_SPEC_DIR = "openapi/partial"
 
 @Suppress("MagicNumber")
-private val COMPATIBLE_VERSIONS = setOf(KotlinVersion(2, 4, 0))
+private val COMPATIBLE_VERSIONS = setOf(KotlinVersion(2, 5, 0))
 
 class KtorMetaPlugin @Inject constructor(
     private val objects: ObjectFactory

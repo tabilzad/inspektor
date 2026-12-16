@@ -5,7 +5,6 @@ import com.fasterxml.jackson.module.kotlin.readValue
 import com.tschuchort.compiletesting.KotlinCompilation
 import com.tschuchort.compiletesting.SourceFile
 import com.tschuchort.compiletesting.addPreviousResultToClasspath
-import io.github.classgraph.ClassGraph
 import io.github.tabilzad.ktor.output.OpenApiSpec
 import kotlinx.serialization.json.Json
 import org.assertj.core.api.Assertions
@@ -64,14 +63,23 @@ fun String.removeTrailingNewLine(): String =
  * @param dependency The dependency in format "artifact:version" (e.g., "ktor-server-core:3.3.0")
  */
 fun classpathOf(dependency: String): File {
+    // Read the test JVM's classpath directly: ClassGraph 5.x (pulled in by kctfork 0.16+)
+    // no longer reports the system classpath from `classpathFiles`.
     val file =
-        ClassGraph().classpathFiles.firstOrNull { classpath ->
+        testRuntimeClasspath.firstOrNull { classpath ->
             dependenciesMatch(classpath, dependency)
         }
     Assertions.assertThat(file)
         .`as`("$dependency not found in test runtime. Check your build configuration.")
         .isNotNull
     return file!!
+}
+
+private val testRuntimeClasspath: List<File> by lazy {
+    System.getProperty("java.class.path")
+        .split(File.pathSeparator)
+        .filter { it.isNotBlank() }
+        .map(::File)
 }
 
 private fun sanitizeClassPathFileName(dep: String): String =

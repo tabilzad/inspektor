@@ -1,10 +1,9 @@
 [versions]
-kotlinVersion = "2.4.20"
+kotlinVersion = "2.5.0"
 dokkaVersion = "2.0.0"
-classgraph = "4.8.157"
 jacksonVersion = "2.15.2"
 ktorVersion = "3.5.0"
-compilerTestingVersion = "0.14.0"
+compilerTestingVersion = "0.16.0"
 agpApi = "8.1.0"
 assertJVerison = "3.24.2"
 kotlinxSerialization = "1.8.0"
@@ -30,7 +29,6 @@ kotlinCompiler = { module = "org.jetbrains.kotlin:kotlin-compiler-embeddable", v
 assertJ = { module = "org.assertj:assertj-core", version.ref = "assertJVerison" }
 detekt-formatting = { module = "io.gitlab.arturbosch.detekt:detekt-formatting", version.ref = "detekt" }
 detekt-libraries = { module = "io.gitlab.arturbosch.detekt:detekt-rules-libraries", version.ref = "detekt" }
-classGraph = { module = "io.github.classgraph:classgraph", version.ref = "classgraph" }
 junit = { module = "org.junit:junit-bom", version = "5.10.0" }
 junitJupiter = { module = "org.junit.jupiter:junit-jupiter" }
 semver = { module = "com.vdurmont:semver4j", version = "3.1.0" }

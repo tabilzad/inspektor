@@ -43,8 +43,8 @@ class FirCheckers(session: FirSession, configuration: CompilerConfiguration) : F
         // Registered as a generic function checker on purpose: the dedicated named-function slot
         // was renamed between Kotlin 2.4.10 (`simpleFunctionCheckers`) and 2.4.20
         // (`namedFunctionCheckers`), and a plugin overriding the wrong name is silently never
-        // invoked by the other compiler — no error, just an empty spec. `functionCheckers` exists
-        // under the same name in both, so one binary works across the 2.4 line.
+        // invoked by the other compiler — no error, just an empty spec. `functionCheckers` has kept
+        // its name across compiler releases, so it is the more stable registration point.
         override val functionCheckers: Set<FirFunctionChecker> =
             setOf(SwaggerDeclarationChecker(session, configuration))
 

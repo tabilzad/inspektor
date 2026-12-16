@@ -16,7 +16,7 @@
     <img src="https://img.shields.io/maven-central/v/io.github.tabilzad.inspektor/ktor-docs-plugin?color=blue" alt="Maven Central"/>
   </a>
   <a href="https://kotlinlang.org">
-    <img src="https://img.shields.io/badge/kotlin-2.4.20-blue.svg?logo=kotlin" alt="Kotlin"/>
+    <img src="https://img.shields.io/badge/kotlin-2.5.0-blue.svg?logo=kotlin" alt="Kotlin"/>
   </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="License"/>
@@ -465,6 +465,7 @@ swagger {
 
 | Plugin Version | Kotlin Version |
 |----------------|----------------|
+| 0.14.0-alpha   | 2.5.x          |
 | 0.11.3-alpha   | 2.4.x          |
 | 0.10.0-alpha   | 2.3.0          |
 | 0.8.8-alpha    | 2.2.20, 2.2.21 |

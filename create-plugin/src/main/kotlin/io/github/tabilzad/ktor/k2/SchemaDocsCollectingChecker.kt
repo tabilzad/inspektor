@@ -18,6 +18,7 @@ import org.jetbrains.kotlin.fir.analysis.checkers.declaration.FirRegularClassChe
 import org.jetbrains.kotlin.fir.declarations.DirectDeclarationsAccess
 import org.jetbrains.kotlin.fir.declarations.FirProperty
 import org.jetbrains.kotlin.fir.declarations.FirRegularClass
+import org.jetbrains.kotlin.name.ClassIdBasedLocality
 
 /**
  * Contributor-mode sidecar collector: records class and property KDocs for every non-local
@@ -35,7 +36,9 @@ class SchemaDocsCollectingChecker(
 
     private val config = configuration.buildPluginConfiguration()
 
-    @OptIn(DirectDeclarationsAccess::class)
+    // ClassId-based locality is intended: classes nested inside local classes have no stable
+    // FQN either, so they must be skipped too, not just the local class itself.
+    @OptIn(DirectDeclarationsAccess::class, ClassIdBasedLocality::class)
     context(context: CheckerContext, reporter: DiagnosticReporter)
     override fun check(declaration: FirRegularClass) {
         if (!config.isContributor || !config.useKDocsForDescriptions) return
