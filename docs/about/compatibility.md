@@ -6,6 +6,8 @@ Version compatibility information for InspeKtor.
 
 | InspeKtor | Kotlin | Ktor     | OpenAPI | Gradle |
 |-----------|--------|----------|---------|--------|
+| 0.14.x    | 2.5.x  | 2.x, 3.x | 3.1.0   | 8.0+   |
+| 0.13.x    | 2.4.x  | 2.x, 3.x | 3.1.0   | 8.0+   |
 | 0.12.x    | 2.4.x  | 2.x, 3.x | 3.1.0   | 8.0+   |
 | 0.11.x    | 2.4.x  | 2.x, 3.x | 3.1.0   | 8.0+   |
 | 0.10.x    | 2.3.0+ | 2.x, 3.x | 3.1.0   | 8.0+   |
@@ -14,7 +16,13 @@ Version compatibility information for InspeKtor.
 
 ## Kotlin Version
 
-InspeKtor 0.12.x is built against the Kotlin 2.4 compiler line (currently 2.4.20).
+InspeKtor 0.14.x is built against the Kotlin 2.5 compiler line (currently 2.5.0).
+
+!!! warning "Kotlin 2.5 needs InspeKtor 0.14 or later"
+    Kotlin 2.5 moved and removed compiler APIs that InspeKtor uses, so releases built against
+    Kotlin 2.4 (0.13.x and earlier) cannot run on a 2.5 compiler, and 0.14.x cannot run on a
+    2.4 compiler. Upgrade Kotlin and InspeKtor together. Kotlin 2.5 itself also requires the
+    compiler to run on JDK 17 or newer.
 
 !!! warning "0.12.1-alpha and Kotlin 2.4.20"
     Kotlin 2.4.20 renamed the compiler slot that function checkers register into. InspeKtor
@@ -24,8 +32,8 @@ InspeKtor 0.12.x is built against the Kotlin 2.4 compiler line (currently 2.4.20
 
 ```kotlin title="build.gradle.kts"
 plugins {
-    kotlin("jvm") version "2.4.20" // Required
-    id("io.github.tabilzad.inspektor") version "0.12.1-alpha"
+    kotlin("jvm") version "2.5.0" // Required
+    id("io.github.tabilzad.inspektor") version "0.14.0-alpha"
 }
 ```
 

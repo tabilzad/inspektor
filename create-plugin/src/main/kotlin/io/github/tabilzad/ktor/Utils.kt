@@ -4,6 +4,7 @@ import io.github.tabilzad.ktor.k2.visitors.StringArrayLiteralVisitor
 import io.github.tabilzad.ktor.k2.visitors.StringResolutionVisitor
 import io.github.tabilzad.ktor.model.ConfigInput
 import io.github.tabilzad.ktor.output.OpenApiSpec
+import org.jetbrains.kotlin.KtNodeTypes
 import org.jetbrains.kotlin.KtSourceElement
 import org.jetbrains.kotlin.cli.common.messages.MessageCollector
 import org.jetbrains.kotlin.com.intellij.lang.LighterASTNode
@@ -21,11 +22,8 @@ import org.jetbrains.kotlin.fir.expressions.FirGetClassCall
 import org.jetbrains.kotlin.fir.symbols.SymbolInternals
 import org.jetbrains.kotlin.fir.symbols.impl.FirClassSymbol
 import org.jetbrains.kotlin.fir.types.*
-import org.jetbrains.kotlin.fir.types.impl.ConeClassLikeTypeImpl
-import org.jetbrains.kotlin.fir.types.impl.ConeTypeParameterTypeImpl
 import org.jetbrains.kotlin.kdoc.lexer.KDocTokens
 import org.jetbrains.kotlin.lexer.KtTokens
-import org.jetbrains.kotlin.psi.stubs.elements.KtModifierListElementType
 import org.jetbrains.kotlin.util.PrivateForInline
 import org.jetbrains.kotlin.util.getChildren
 import java.io.OutputStream
@@ -260,7 +258,7 @@ internal fun FirDeclaration.getKDocComments(configuration: PluginConfiguration):
         children
             ?.firstOrNull { it.tokenType == KtTokens.DOC_COMMENT || it.tokenType == KDocTokens.KDOC }
             ?: children
-                ?.firstOrNull { it.tokenType is KtModifierListElementType<*> }
+                ?.firstOrNull { it.tokenType == KtNodeTypes.MODIFIER_LIST }
                 ?.getChildren(it)
                 ?.firstOrNull { it.tokenType == KtTokens.DOC_COMMENT }
     }?.toString()
@@ -415,7 +413,7 @@ fun FirClass.defaultTypeOf(): ConeClassLikeType =
     ConeClassLikeTypeImpl(
         symbol.toLookupTag(),
         typeParameters.map {
-            ConeTypeParameterTypeImpl(
+            ConeTypeParameterType(
                 it.symbol.toLookupTag(),
                 isMarkedNullable = false
             )

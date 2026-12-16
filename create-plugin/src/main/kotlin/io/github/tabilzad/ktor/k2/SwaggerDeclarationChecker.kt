@@ -24,8 +24,8 @@ import org.jetbrains.kotlin.fir.declarations.hasAnnotation
  * - No stale data from previous compilations
  * - Proper support for multiple @GenerateOpenApi functions
  *
- * Implemented as a generic [FirFunctionChecker] rather than a named-function checker so the same
- * binary is picked up by every Kotlin 2.4.x compiler (see the registration in
+ * Implemented as a generic [FirFunctionChecker] rather than a named-function checker because the
+ * named-function checker slot has been renamed between compiler releases (see the registration in
  * `KtorMetaPluginRegistrar`); anything that is not a named function is skipped up front.
  */
 class SwaggerDeclarationChecker(
